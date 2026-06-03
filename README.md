@@ -7,7 +7,8 @@ This repository completes `session-406-2`: a real FastAPI backend for MNIST digi
 - FastAPI backend
 - Uvicorn server
 - Browser canvas frontend served by the backend
-- JSON model artifact trained from the course MNIST CSV
+- JSON model artifact migrated from the optimized session app: a two-hidden-layer ReLU classifier with 0.9826 test accuracy
+- Backend-side canvas preprocessing: crop, scale to a 20 by 20 box, and center in a 28 by 28 MNIST frame
 
 ## Run Locally
 
@@ -29,7 +30,7 @@ Open <http://127.0.0.1:8000>, draw a digit, and submit it to `/api/predict`.
 }
 ```
 
-The request must contain 784 grayscale pixel values from a 28 by 28 image.
+The request accepts grayscale pixels plus `width` and `height`. The backend normalizes handwritten canvas input before inference.
 
 ## Render
 

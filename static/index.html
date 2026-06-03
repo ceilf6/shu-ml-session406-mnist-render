@@ -74,13 +74,8 @@
         drawing = false;
       }
 
-      function pixels28() {
-        const offscreen = document.createElement("canvas");
-        offscreen.width = 28;
-        offscreen.height = 28;
-        const small = offscreen.getContext("2d", { willReadFrequently: true });
-        small.drawImage(canvas, 0, 0, 28, 28);
-        const image = small.getImageData(0, 0, 28, 28).data;
+      function canvasPixels() {
+        const image = context.getImageData(0, 0, canvas.width, canvas.height).data;
         const pixels = [];
         for (let i = 0; i < image.length; i += 4) pixels.push(image[i]);
         return pixels;
@@ -90,7 +85,7 @@
         const response = await fetch("/api/predict", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ pixels: pixels28() })
+          body: JSON.stringify({ pixels: canvasPixels(), width: canvas.width, height: canvas.height })
         });
         const payload = await response.json();
         document.querySelector("#digit").textContent = payload.digit;

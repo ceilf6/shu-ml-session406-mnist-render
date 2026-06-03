@@ -14,17 +14,19 @@ def test_health_reports_ready():
 
 
 def test_predict_accepts_canvas_pixels():
-    pixels = [0] * 784
-    for row in range(8, 22):
-        pixels[row * 28 + 13] = 255
-        pixels[row * 28 + 14] = 255
+    pixels = [0] * (280 * 280)
+    for row in range(80, 220):
+        for col in range(130, 150):
+            pixels[row * 280 + col] = 255
 
-    response = client.post("/api/predict", json={"pixels": pixels})
+    response = client.post("/api/predict", json={"pixels": pixels, "width": 280, "height": 280})
 
     assert response.status_code == 200
     payload = response.json()
-    assert set(payload) == {"digit", "confidence", "probabilities"}
+    assert {"digit", "confidence", "probabilities", "metadata"} <= set(payload)
+    assert payload["digit"] == 1
     assert isinstance(payload["digit"], int)
     assert 0 <= payload["digit"] <= 9
     assert 0.0 <= payload["confidence"] <= 1.0
     assert len(payload["probabilities"]) == 10
+    assert payload["metadata"]["testAccuracy"] >= 0.98
